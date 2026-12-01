@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MarketplaceMcp/MarketplaceMcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MarketplaceMcp.Tests/MarketplaceMcp.Tests.csproj" />
+  </Folder>
+</Solution>

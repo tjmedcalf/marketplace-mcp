@@ -20,6 +20,7 @@ Prefer built-in .NET capabilities over third-party dependencies where practical.
 
 - Maintain a clear separation between MCP tools, the Trade Me API client and authentication.
 - Keep MCP tool implementations lightweight.
+- The MCP endpoint is `/mcp` and uses stateless Streamable HTTP. Register each tool only when its implementation is requested.
 - Expose meaningful seller operations rather than directly mirroring REST endpoints.
 - Use strongly typed request and response models.
 - Use dependency injection and strongly typed configuration.
@@ -44,10 +45,12 @@ https://github.com/nzduck/trademe-api-doc
 ## Authentication and security
 
 - Use OAuth 1.0a for authenticated Trade Me API requests.
+- Route authenticated requests through the typed `TradeMeClient` and its signing handler. Keep credentials and authorization headers out of logs.
 - Keep request signing separate from business logic.
 - Obtain credentials through configuration, using .NET User Secrets locally and environment variables for deployment.
 - Never commit or log credentials, tokens or secrets.
 - Bind to localhost by default.
+- Require HTTPS and inbound authentication and authorization before exposing the MCP endpoint remotely. Outbound Trade Me credentials do not authenticate MCP clients.
 - Do not implement multi-user authentication unless requested.
 - Publishing listings or incurring fees requires explicit user approval.
 
@@ -65,6 +68,7 @@ https://github.com/nzduck/trademe-api-doc
 ## Testing
 
 - Use xUnit for automated tests.
+- Run `dotnet build` and `dotnet test` from the repository root.
 - Mock external HTTP requests.
 - Automated tests must not require live credentials or network access.
 - Cover meaningful behaviour, error handling and edge cases rather than targeting arbitrary coverage percentages.
